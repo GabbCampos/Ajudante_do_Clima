@@ -1,0 +1,672 @@
+/* ESTILO GERAL*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #3f7de1;
+    --primary-color-hover: #2b6ad4;
+    --background-color: #0b4fad;
+    --text-color: #fff;
+    --card-background: rgba(255, 255, 255, 0.1);
+    --search-background: rgba(255, 255, 255, 0.15);
+    --border-color: rgba(255, 255, 255, 0.4);
+    --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
+    color: var(--text-color);
+    overflow-x: hidden;
+    background-color: var(--background-color);
+}
+
+/* CABECALHO / NAVEGACAO*/
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    width: 100%;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+nav a {
+    margin: 0 20px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+nav a:hover {
+    opacity: 0.8;
+}
+
+/* CONTAINER PRINCIPAL */
+#container {
+    width: 95%;
+    max-width: 1400px;
+    margin-top: 100px;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* CABECALHO DO APLICATIVO */
+.app-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+#app-icon {
+    width: 250px;
+    height: auto;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+}
+
+#container h1 {
+    margin-top: 20px;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text-color);
+}
+
+/* VISIBILIDADE E OCULTAÇÃO */
+
+.hidden {
+    display: none !important;
+}
+
+/* LAYOUT DE COMPARAÇÃO */
+
+.comparison-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+    flex-wrap: wrap;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* Painéis Individuais */
+.painel {
+    flex: 1;
+    min-width: 350px;
+    max-width: 600px;
+    padding: 20px;
+    border-radius: 15px;
+    background: var(--card-background);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.5s ease;
+    min-height: 500px;
+}
+
+/* PAINEL DE SELEÇÃO INICIAL E BOTOES */
+.selection-panel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 700px;
+}
+
+.selection-panel button {
+    flex: 1;
+    min-width: 280px;
+    padding: 15px 30px;
+    border-radius: 12px;
+    border: none;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-color);
+    background-color: var(--primary-color);
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.selection-panel button:hover {
+    background-color: var(--primary-color-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* BARRA DE BUSCA (UNIFICADA) */
+#search-destino, #search-atual {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 15px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--search-background);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#search-destino input, #search-atual input {
+    width: 100%;
+    font-size: 15px;
+    color: var(--text-color);
+    background: transparent;
+    border: none;
+}
+
+#search-destino input::placeholder, #search-atual input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#search-destino input:focus-visible, #search-atual input:focus-visible {
+    outline: none;
+}
+
+#search-destino button, #search-atual button {
+    font-size: 18px;
+    color: var(--text-color);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* BARRA DE LOCALIZAÇÃO ATUAL */
+
+.location-status {
+    display: none;
+}
+
+/*INFORMAÇÕES CLIMÁTICAS*/
+
+.weather-content, .weather-content-atual {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Bloco de temperatura */
+.temp {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 20px 30px;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #4459b9, #4a54c6);
+    color: var(--text-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.temp:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+}
+
+.temp img {
+    width: 80px;
+    height: 80px;
+    filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.3));
+}
+
+.temp p {
+    text-align: center;
+}
+
+#temp_value-atual, #temp_value-destino {
+    font-size: 48px;
+    font-weight: 600;
+}
+
+#temp_description-atual, #temp_description-destino {
+    font-size: 16px;
+    font-weight: 500;
+    text-transform: capitalize;
+}
+
+/* INFORMAÇÕES ADICIONAIS (DETALHES EM UMA LINHA) */
+
+.other_infos {
+    margin-top: 25px;
+    display: block; 
+}
+
+.details-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); 
+    gap: 5px; 
+    padding: 10px 0;
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.details-row .info {
+    padding: 5px 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: none;
+}
+
+.details-row .info:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.details-row .info i {
+    font-size: 1.5rem;
+    margin-bottom: 3px;
+}
+
+.details-row .info h2 {
+    font-size: 0.65rem;
+    font-weight: 400;
+    color: #ccc;
+    white-space: nowrap;
+}
+
+.details-row .info p {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* PREVISÃO SEMANAL E GRÁFICO  */
+#weather-atual .weekly-forecast,
+#weather-destino .weather-content .weekly-forecast {
+    margin-top: auto;
+    padding-top: 15px; 
+}
+
+/* Estilo da previsão semanal */
+.weekly-forecast {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 10px;
+    justify-items: center;
+    padding: 0 10px;
+}
+
+.weekly-forecast .day {
+    background: var(--search-background);
+    backdrop-filter: blur(6px);
+    border-radius: 1rem;
+    padding: 0.8rem;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    width: 100%;
+}
+
+.weekly-forecast .day:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.weekly-forecast .day img {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 6px;
+}
+
+.weekly-forecast .day p {
+    font-size: 14px;
+    margin: 5px 0;
+    color: #f6f6f6;
+}
+
+/* GRÁFICO DE TEMPERATURA (ESTILO PADRONIZADO) */
+.chart-container {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6); 
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    margin-top: 15px;
+    width: 100%;
+}
+
+.chart-container h3 {
+    color: #ffffff;
+    text-align: center;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+canvas {
+    width: 100% !important;
+    height: 300px !important;
+}
+
+/*FORECAST E GRÁFICO */
+.painel-bottom {
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.weekly-forecast {
+    flex: 1;
+    min-width: 250px;
+}
+
+.chart-container {
+    flex: 1;
+    min-width: 300px;
+}
+
+@media (max-width: 600px) {
+    .painel-bottom {
+        flex-direction: column;
+    }
+}
+
+.chart-container canvas {
+    color: #333;
+}
+
+.painel > .weekly-forecast,
+.painel > .chart-container {
+    width: 100%;
+}
+
+/* RODAPÉ */
+.footer {
+    width: 100%;
+    max-width: 1400px;
+    margin-top: 30px;
+    padding: 10px;
+    text-align: center;
+    background-color: transparent;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.footer-content p {
+    margin: 5px 0;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.footer-content a {
+    color: var(--text-color);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.footer-content a:hover {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ALERTA */
+#alert {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ef4444;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    display: none;
+    transition: opacity 0.3s ease;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
+    .comparison-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .painel {
+        width: 95%;
+        min-width: unset;
+        max-width: 100%;
+    }
+    header {
+        padding: 15px 20px;
+    }
+    nav a {
+        margin: 0 10px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+    #app-icon {
+        
+        width: 180px; 
+    }
+    
+    #container {
+        margin-top: 80px;
+        padding: 15px; 
+    }
+    .app-header h1 {
+        font-size: 16px; 
+    }
+    
+    .selection-panel button {
+        min-width: 100%;
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+
+    .details-row {
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 8px; 
+        padding: 10px 0;
+    }
+    
+    .details-row .info {
+        padding: 8px 0; 
+        background: rgba(255, 255, 255, 0.05); 
+        border-radius: 6px;
+    }
+
+    .details-row .info i {
+        font-size: 1.2rem; 
+    }
+    
+    .details-row .info h2 {
+        font-size: 0.65rem; 
+        white-space: normal; 
+    }
+
+    .details-row .info p {
+        font-size: 0.9rem; 
+    }
+    
+    .weekly-forecast {
+        grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); 
+        gap: 6px;
+    }
+
+    .weekly-forecast .day {
+        padding: 0.6rem;
+    }
+
+    .weekly-forecast .day p {
+        font-size: 12px;
+    }
+
+    .weekly-forecast .day img {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .painel-bottom {
+        flex-direction: column;
+    }
+}
+/* SEÇÃO SOBRE / AVALIAÇÃO */
+.sobre {
+  background: linear-gradient(180deg, #0b4a9f, #0a66c2);
+  color: #fff;
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+  border-radius: 10px; 
+}
+
+.container-sobre {
+  max-width: 900px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  padding: 40px 50px;
+  /* VALOR AJUSTADO PARA SER CONSISTENTE COM OS CARDS DA PÁGINA INICIAL */
+  border-radius: 10px; 
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  line-height: 1.7;
+}
+
+.container-sobre h1 {
+  text-align: center;
+  font-size: 2rem;
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+
+.container-sobre h1 i {
+  color: #ffd700;
+  margin-right: 10px;
+}
+
+.container-sobre p {
+  font-size: 1rem;
+  color: #e9edf5;
+  margin-bottom: 1.2rem;
+  text-align: justify;
+  font-weight: 400;
+}
+
+.container-sobre strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.container-sobre h2 {
+  font-size: 1.4rem;
+  color: #ffd700;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.container-sobre h2 i {
+  color: #ffd700;
+}
+
+.container-sobre ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.container-sobre li {
+  margin-bottom: 10px;
+  font-size: 1rem;
+  color: #e4e9f5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.container-sobre li i {
+  color: #ffd700;
+  font-size: 1.1rem;
+}
+
+/* ===============================
+    BOTÕES DA SEÇÃO AVALIAÇÃO
+=============================== */
+.botoes-avaliacao {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+
+.btn-voltar, .btn-avaliar {
+  display: inline-block;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 0.9rem 1.6rem;
+  /* Já está 10px aqui, o que é consistente com o container */
+  border-radius: 10px; 
+  transition: all 0.3s ease;
+}
+
+/* Botão Voltar */
+.btn-voltar {
+  background-color: #ffeb3b;
+  color: #0d47a1;
+}
+.btn-voltar:hover {
+  background-color: #ffe033;
+  transform: scale(1.05);
+}
+
+/* Botão Avaliar */
+.btn-avaliar {
+  background-color: #2196f3;
+  color: #fff;
+}
+.btn-avaliar:hover {
+  background-color: #1976d2;
+  transform: scale(1.05);
+}
